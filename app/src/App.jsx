@@ -15,10 +15,13 @@ import { Divider } from "./components/ui";
 export default function App() {
   useEffect(() => {
     const target = document.getElementById(window.location.hash.slice(1));
-    if (!target) return;
 
     const frame = window.requestAnimationFrame(() => {
-      target.scrollIntoView({ block: "start", behavior: "instant" });
+      if (target) {
+        target.scrollIntoView({ block: "start", behavior: "instant" });
+      } else if (!window.location.hash) {
+        window.scrollTo({ top: 0, behavior: "instant" });
+      }
     });
     return () => window.cancelAnimationFrame(frame);
   }, []);

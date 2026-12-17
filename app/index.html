@@ -16,6 +16,11 @@
     rel="stylesheet" />
   <script>
     (function () {
+      if (location.hash === '#projects') {
+        history.replaceState(history.state, '', location.pathname + location.search);
+      }
+      if (!location.hash) history.scrollRestoration = 'manual';
+
       const theme = localStorage.getItem('theme') || 'dark';
       if (theme === 'dark') {
         document.documentElement.classList.add('dark');

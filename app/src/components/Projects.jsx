@@ -99,7 +99,7 @@ export default function Projects() {
 
                         return (
                             <FadeIn key={project.title} delay={i * 0.05} blur className={expanded ? "md:col-span-2" : ""}>
-                                <article id={project.id} className="h-full scroll-mt-24">
+                                <article id={project.id} className="h-full">
                                     <SpotlightCard className="h-full flex flex-col p-8 md:p-12 min-h-[460px] justify-between">
                                         {/* Header row */}
                                         <div className="flex items-start justify-between gap-3">

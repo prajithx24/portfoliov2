@@ -9,10 +9,6 @@ const footerLinks = [
 ];
 
 export default function Footer() {
-    const scrollToTop = () => {
-        window.scrollTo({ top: 0, behavior: "smooth" });
-    };
-
     return (
         <footer className="py-12 border-t border-border-subtle">
             <Container>
@@ -34,13 +30,13 @@ export default function Footer() {
                                 ))}
                             </nav>
                         </div>
-                        <button
-                            onClick={scrollToTop}
+                        <a
+                            href="#"
                             className="group flex items-center gap-2 text-[11px] font-medium tracking-widest uppercase text-text-tertiary hover:text-text-primary transition-colors duration-300"
                         >
                             Back to top
                             <ArrowUp size={13} strokeWidth={2} className="group-hover:-translate-y-0.5 transition-transform duration-300" />
-                        </button>
+                        </a>
                     </div>
                     <p className="text-[11px] text-text-tertiary tracking-wide">
                         © {new Date().getFullYear()} Prajith P

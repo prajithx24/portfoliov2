@@ -9,7 +9,7 @@ export default function About() {
     const imageScale = useTransform(scrollYProgress, [0, 1], [1.08, 1]);
 
     return (
-        <section id="about" className="py-32 md:py-40 overflow-hidden">
+        <section id="about" className="overflow-hidden pb-32 pt-18 md:pb-40 md:pt-26">
             <Container>
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-16 items-start">
                     {/* Image Column */}
