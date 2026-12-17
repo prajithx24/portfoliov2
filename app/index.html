@@ -16,7 +16,9 @@
     rel="stylesheet" />
   <script>
     (function () {
-      if (location.hash === '#projects') {
+      // Section links scroll within the page. Full loads start at the hero.
+      const sectionLinks = ['#about', '#projects', '#skills', '#contact'];
+      if (sectionLinks.includes(location.hash)) {
         history.replaceState(history.state, '', location.pathname + location.search);
       }
       if (!location.hash) history.scrollRestoration = 'manual';
