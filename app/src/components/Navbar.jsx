@@ -1,4 +1,5 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
+import { flushSync } from "react-dom";
 import { Container } from "./ui";
 import { Sun, Moon } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -15,6 +16,7 @@ export default function Navbar() {
     const [mobileOpen, setMobileOpen] = useState(false);
     const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains("dark"));
     const [activeSection, setActiveSection] = useState("");
+    const themeTransition = useRef(null);
 
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 40);
@@ -42,16 +44,40 @@ export default function Navbar() {
         };
     }, []);
 
-    const toggleTheme = () => {
+    const toggleTheme = (event) => {
+        if (themeTransition.current) return;
+
+        const root = document.documentElement;
         const newDark = !isDark;
-        setIsDark(newDark);
-        if (newDark) {
-            document.documentElement.classList.add("dark");
-            localStorage.setItem("theme", "dark");
-        } else {
-            document.documentElement.classList.remove("dark");
-            localStorage.setItem("theme", "light");
+        const applyTheme = () => {
+            root.classList.toggle("dark", newDark);
+            setIsDark(newDark);
+            localStorage.setItem("theme", newDark ? "dark" : "light");
+        };
+
+        if (!document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            applyTheme();
+            return;
         }
+
+        const button = event.currentTarget.getBoundingClientRect();
+        const x = button.left + button.width / 2;
+        const y = button.top + button.height / 2;
+        const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+        root.style.setProperty("--theme-wipe-origin", `${x}px ${y}px`);
+        root.style.setProperty("--theme-wipe-radius", `${Math.ceil(radius) + 1}px`);
+        root.classList.add("theme-wiping");
+
+        const transition = document.startViewTransition(() => flushSync(applyTheme));
+        themeTransition.current = transition;
+
+        const clearWipe = () => {
+            root.classList.remove("theme-wiping");
+            root.style.removeProperty("--theme-wipe-origin");
+            root.style.removeProperty("--theme-wipe-radius");
+            themeTransition.current = null;
+        };
+        transition.finished.then(clearWipe, clearWipe);
     };
 
     return (
@@ -85,9 +111,11 @@ export default function Navbar() {
                     {/* Desktop Right Controls Capsule */}
                     <div className={`hidden md:flex items-center p-1.5 rounded-full border transition-all duration-500 ${scrolled ? "bg-surface/90 backdrop-blur-xl border-border shadow-sm" : "bg-text-primary/5 backdrop-blur-md border-transparent"}`}>
                         <button
+                            type="button"
                             onClick={toggleTheme}
                             className="p-2 rounded-full hover:bg-surface-elevated text-text-secondary hover:text-text-primary transition-all duration-300 bg-surface shadow-sm active:scale-90"
                             aria-label="Toggle theme"
+                            aria-pressed={isDark}
                         >
                             {isDark ? <Sun size={15} strokeWidth={2.5} /> : <Moon size={15} strokeWidth={2.5} />}
                         </button>
@@ -97,9 +125,11 @@ export default function Navbar() {
                     <div className="flex items-center gap-2 md:hidden">
                         {/* Theme Toggle - Standalone Pill */}
                         <button
+                            type="button"
                             onClick={toggleTheme}
                             className={`p-2.5 rounded-full transition-all duration-300 active:scale-90 ${scrolled || mobileOpen ? "bg-surface/95 backdrop-blur-xl shadow-sm border border-border text-text-secondary hover:text-text-primary" : "bg-transparent border border-transparent text-text-primary"}`}
                             aria-label="Toggle theme"
+                            aria-pressed={isDark}
                         >
                             {isDark ? <Sun size={15} strokeWidth={2.5} /> : <Moon size={15} strokeWidth={2.5} />}
                         </button>
