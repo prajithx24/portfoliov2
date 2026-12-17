@@ -21,7 +21,7 @@ const skillCategories = [
     {
         icon: Wrench,
         title: "Tools",
-        skills: ["Git", "GitHub", "Docker", "Linux"],
+        skills: ["Power BI", "Git", "GitHub", "Docker", "Linux"],
     },
     {
         icon: Palette,

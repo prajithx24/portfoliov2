@@ -3,6 +3,7 @@ import Hero from "./components/Hero";
 import About from "./components/About";
 import WhatIDo from "./components/WhatIDo";
 import Projects from "./components/Projects";
+import EVMarketScreen from "./components/EVMarketScreen";
 import CreativeWork from "./components/CreativeWork";
 import Skills from "./components/Skills";
 import Education from "./components/Education";
@@ -23,6 +24,8 @@ export default function App() {
         <WhatIDo />
         <Divider />
         <Projects />
+        <Divider />
+        <EVMarketScreen />
         <Divider />
         <CreativeWork />
         <Divider />

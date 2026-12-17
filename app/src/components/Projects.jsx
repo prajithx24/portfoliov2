@@ -1,10 +1,20 @@
-import { FadeIn, StaggerContainer, StaggerItem } from "./animations";
+import { FadeIn } from "./animations";
 import { Container, SectionLabel, SectionHeading, SpotlightCard } from "./ui";
 import { ExternalLink } from "lucide-react";
 
 const projects = [
     {
         number: "01",
+        title: "Electric Two-Wheeler Market Screening",
+        category: "Business Analytics — Market Entry",
+        description:
+            "A market-screening case study using 2023–2025 VAHAN registrations. Compare how electric two-wheeler volume, adoption share, and growth shape the shortlist across four Indian states.",
+        technologies: ["Python", "Power BI", "VAHAN"],
+        link: "#ev-market-screening",
+        linkLabel: "Explore Case Study",
+    },
+    {
+        number: "02",
         title: "Royal Taste Food Products",
         category: "Client Project — Business Website",
         description:
@@ -15,7 +25,7 @@ const projects = [
         linkLabel: "Visit Website",
     },
     {
-        number: "02",
+        number: "03",
         title: "AI-Powered ASL Translator",
         category: "Computer Vision — Accessibility",
         description:
@@ -25,7 +35,7 @@ const projects = [
     },
 
     {
-        number: "03",
+        number: "04",
         title: "Plantex",
         category: "AI / Machine Learning",
         description:
@@ -37,7 +47,7 @@ const projects = [
         badge: "Published Research",
     },
     {
-        number: "04",
+        number: "05",
         title: "Airfare Intelligence Dashboard",
         category: "Data Visualization — Open Data",
         description:
@@ -63,8 +73,7 @@ export default function Projects() {
                 </FadeIn>
                 <FadeIn delay={0.15}>
                     <p className="text-text-secondary text-[16px] md:text-[18px] max-w-xl mb-16 leading-[1.85] font-medium">
-                        A collection of projects spanning web development, AI, and full-stack
-                        applications — each solving a distinct problem.
+                        Projects across business analytics, web development, and applied AI.
                     </p>
                 </FadeIn>
 
@@ -114,8 +123,8 @@ export default function Projects() {
                                         {project.link ? (
                                             <a
                                                 href={project.link}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
+                                                target={project.link.startsWith("#") ? undefined : "_blank"}
+                                                rel={project.link.startsWith("#") ? undefined : "noopener noreferrer"}
                                                 className="group/link inline-flex items-center justify-center gap-2 px-6 py-3 bg-text-primary text-surface rounded-full text-[13px] font-semibold transition-transform hover:scale-105 active:scale-95 duration-500"
                                             >
                                                 {project.linkLabel}

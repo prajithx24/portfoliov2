@@ -1,11 +1,8 @@
 @import "tailwindcss";
 
-@theme {
+@theme static {
   --font-sans: "Inter", system-ui, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
-}
-
-:root {
   --color-surface: #ffffff;
   --color-surface-elevated: #f8f8f8;
   --color-surface-muted: #f3f3f3;
@@ -15,7 +12,7 @@
   --color-text-primary: #0a0a0b;
   --color-text-secondary: #52525b;
   --color-text-tertiary: #71717a;
-  --color-accent: #f59e0b;
+  --color-accent: #a55300;
   --color-accent-light: #fbbf24;
   --color-accent-muted: rgba(245, 158, 11, 0.12);
   --color-accent-glow: rgba(245, 158, 11, 0.12);
@@ -30,7 +27,7 @@
   --color-border-subtle: #1e1e22;
   --color-text-primary: #fafafa;
   --color-text-secondary: #a1a1aa;
-  --color-text-tertiary: #71717a;
+  --color-text-tertiary: #8d8d99;
   --color-accent: #f59e0b;
   --color-accent-light: #fbbf24;
   --color-accent-muted: rgba(245, 158, 11, 0.16);

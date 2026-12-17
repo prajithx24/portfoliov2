@@ -1,0 +1,102 @@
+[
+  {
+    "name": "Karnataka",
+    "trend": [
+      {
+        "year": 2023,
+        "registrations": 134740,
+        "total": 1226798
+      },
+      {
+        "year": 2024,
+        "registrations": 155495,
+        "total": 1351284
+      },
+      {
+        "year": 2025,
+        "registrations": 170814,
+        "total": 1348705
+      }
+    ],
+    "scores": {
+      "balanced": 80.3895335153,
+      "volume_first": 77.8481184811,
+      "adoption_first": 86.331049351
+    }
+  },
+  {
+    "name": "Maharashtra",
+    "trend": [
+      {
+        "year": 2023,
+        "registrations": 167938,
+        "total": 1777801
+      },
+      {
+        "year": 2024,
+        "registrations": 210142,
+        "total": 2051907
+      },
+      {
+        "year": 2025,
+        "registrations": 216176,
+        "total": 2294596
+      }
+    ],
+    "scores": {
+      "balanced": 72.4633336496,
+      "volume_first": 81.9602701022,
+      "adoption_first": 67.7259888287
+    }
+  },
+  {
+    "name": "Tamil Nadu",
+    "trend": [
+      {
+        "year": 2023,
+        "registrations": 77834,
+        "total": 1402724
+      },
+      {
+        "year": 2024,
+        "registrations": 114712,
+        "total": 1516519
+      },
+      {
+        "year": 2025,
+        "registrations": 136461,
+        "total": 1640154
+      }
+    ],
+    "scores": {
+      "balanced": 61.9336784377,
+      "volume_first": 56.8766198966,
+      "adoption_first": 59.3736985982
+    }
+  },
+  {
+    "name": "Gujarat",
+    "trend": [
+      {
+        "year": 2023,
+        "registrations": 78324,
+        "total": 1209461
+      },
+      {
+        "year": 2024,
+        "registrations": 64945,
+        "total": 1273421
+      },
+      {
+        "year": 2025,
+        "registrations": 58936,
+        "total": 1432025
+      }
+    ],
+    "scores": {
+      "balanced": 0.0,
+      "volume_first": 0.0,
+      "adoption_first": 0.0
+    }
+  }
+]

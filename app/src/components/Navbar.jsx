@@ -13,15 +13,12 @@ const navLinks = [
 export default function Navbar() {
     const [scrolled, setScrolled] = useState(false);
     const [mobileOpen, setMobileOpen] = useState(false);
-    const [isDark, setIsDark] = useState(true);
+    const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains("dark"));
     const [activeSection, setActiveSection] = useState("");
 
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 40);
         window.addEventListener("scroll", onScroll, { passive: true });
-
-        const isDarkMode = document.documentElement.classList.contains("dark");
-        setIsDark(isDarkMode);
 
         // IntersectionObserver for active section tracking
         const sectionIds = navLinks.map((l) => l.href.replace("#", ""));
@@ -58,7 +55,7 @@ export default function Navbar() {
     };
 
     return (
-        <nav className="fixed top-0 left-0 right-0 z-50 pt-4 md:pt-6">
+        <nav aria-label="Primary" className="fixed top-0 left-0 right-0 z-50 pt-4 md:pt-6">
             <Container>
                 <div className="flex items-center justify-between">
                     {/* Brand */}
@@ -112,6 +109,8 @@ export default function Navbar() {
                             onClick={() => setMobileOpen(!mobileOpen)}
                             className={`flex items-center gap-2.5 px-5 py-2.5 rounded-full transition-all duration-300 active:scale-95 ${scrolled || mobileOpen ? "bg-surface/95 backdrop-blur-xl shadow-sm border border-border" : "bg-transparent border border-transparent"}`}
                             aria-label="Toggle menu"
+                            aria-expanded={mobileOpen}
+                            aria-controls={mobileOpen ? "mobile-navigation" : undefined}
                         >
                             <span className="text-[11px] font-bold tracking-widest uppercase text-text-primary">
                                 {mobileOpen ? "Close" : "Menu"}
@@ -128,6 +127,7 @@ export default function Navbar() {
                 <AnimatePresence>
                     {mobileOpen && (
                         <motion.div
+                            id="mobile-navigation"
                             initial={{ opacity: 0, y: -20, scale: 0.95 }}
                             animate={{ opacity: 1, y: 0, scale: 1 }}
                             exit={{ opacity: 0, y: -12, scale: 0.97 }}

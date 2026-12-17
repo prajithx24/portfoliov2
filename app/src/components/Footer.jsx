@@ -22,7 +22,7 @@ export default function Footer() {
                             <span className="font-serif italic text-lg text-text-primary tracking-tight">
                                 Prajith
                             </span>
-                            <nav className="hidden sm:flex items-center gap-4">
+                            <nav aria-label="Footer" className="hidden sm:flex items-center gap-4">
                                 {footerLinks.map((link) => (
                                     <a
                                         key={link.href}
