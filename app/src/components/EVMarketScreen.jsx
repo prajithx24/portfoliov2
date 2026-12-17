@@ -19,6 +19,7 @@ const percent = new Intl.NumberFormat("en-IN", {
     maximumFractionDigits: 2,
 });
 const share = ({ registrations, total }) => registrations / total;
+const gujaratRegistrations = count.format(markets.find((market) => market.name === "Gujarat").trend.at(-1).registrations);
 const chartMaximum = 0.15;
 const panel = "rounded-[1.75rem] border border-border-subtle bg-surface-elevated p-5 sm:p-8";
 const focus = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent";
@@ -93,6 +94,10 @@ export default function EVMarketScreen({ id, open }) {
                     </ol>
                     <p className="mt-5 border-t border-border-subtle pt-4 text-sm font-semibold" aria-live="polite">
                         Shortlist {ranking[0].name} and {ranking[1].name}.
+                    </p>
+                    <p className="mt-2 text-sm leading-relaxed text-text-secondary">
+                        Gujarat scored 0 because it had the lowest electric volume, share, and growth of the four
+                        states. It recorded {gujaratRegistrations} electric two-wheeler registrations in 2025.
                     </p>
                 </section>
 

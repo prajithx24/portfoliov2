@@ -31,7 +31,6 @@ export default function App() {
       <Navbar />
       <main>
         <Hero />
-        <Divider />
         <About />
         <Divider />
         <WhatIDo />

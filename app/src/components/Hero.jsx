@@ -7,8 +7,13 @@ export default function Hero() {
             aria-labelledby="portfolio-intro"
             className="relative flex min-h-[84svh] items-center overflow-hidden pb-16 pt-28 md:min-h-[90svh] md:pb-22 md:pt-32"
         >
-            <div aria-hidden="true" className="pointer-events-none absolute -left-32 top-1/4 h-[500px] w-[500px] rounded-full bg-accent/[0.06] blur-[120px]" />
-            <div aria-hidden="true" className="pointer-events-none absolute bottom-1/4 right-0 h-[400px] w-[400px] rounded-full bg-accent/[0.04] blur-[100px]" />
+            <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-0 [mask-image:linear-gradient(to_bottom,#000_55%,transparent)]"
+            >
+                <div className="absolute -left-32 top-1/4 h-[500px] w-[500px] rounded-full bg-accent/[0.06] blur-[120px]" />
+                <div className="absolute bottom-1/4 right-0 h-[400px] w-[400px] rounded-full bg-accent/[0.04] blur-[100px]" />
+            </div>
 
             <Container className="relative z-10">
                 <h1 id="portfolio-intro" className="mb-6 text-[clamp(1.75rem,7.2vw,5.75rem)] font-bold leading-[1.04] tracking-tighter text-text-primary md:mb-8">
