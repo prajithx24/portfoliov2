@@ -1,8 +1,8 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useLayoutEffect, useRef } from "react";
 import { flushSync } from "react-dom";
 import { Container } from "./ui";
 import { Sun, Moon } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 
 const navLinks = [
     { label: "About", href: "#about" },
@@ -11,16 +11,68 @@ const navLinks = [
     { label: "Contact", href: "#contact" },
 ];
 
+function NavPills({ activeSection, onNavigate, mobile = false }) {
+    const groupRef = useRef(null);
+    const activeLinkRef = useRef(null);
+    const pillRef = useRef(null);
+
+    useLayoutEffect(() => {
+        const indicator = pillRef.current;
+        const activeLink = activeLinkRef.current;
+        if (!activeLink) return;
+
+        const alignPill = () => {
+            indicator.style.width = `${activeLink.offsetWidth}px`;
+            indicator.style.height = `${activeLink.offsetHeight}px`;
+            indicator.style.transform = `translate(${activeLink.offsetLeft}px, ${activeLink.offsetTop}px)`;
+        };
+        alignPill();
+        const observer = new ResizeObserver(alignPill);
+        observer.observe(groupRef.current);
+        observer.observe(activeLink);
+        return () => observer.disconnect();
+    }, [activeSection]);
+
+    return (
+        <div ref={groupRef} className={`relative flex gap-1 ${mobile ? "flex-col" : "items-center"}`}>
+            <span ref={pillRef} aria-hidden="true"
+                className={`nav-active-pill pointer-events-none absolute left-0 top-0 rounded-full bg-surface-muted ${activeSection ? "opacity-100" : "opacity-0"}`} />
+            {navLinks.map((link) => {
+                const active = activeSection === link.href;
+                return (
+                    <a key={link.href} href={link.href}
+                        ref={active ? activeLinkRef : undefined}
+                        aria-current={active ? "location" : undefined}
+                        onClick={(event) => onNavigate(event, link.href, mobile)}
+                        className={`relative rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${mobile ? "px-5 py-2.5 text-base font-semibold" : "px-5 py-2 text-[12px] font-semibold uppercase tracking-widest"} ${active ? "text-text-primary" : "text-text-secondary hover:text-text-primary"}`}
+                    >
+                        {link.label}
+                    </a>
+                );
+            })}
+        </div>
+    );
+}
+
 export default function Navbar() {
     const [scrolled, setScrolled] = useState(false);
     const [mobileOpen, setMobileOpen] = useState(false);
     const [isDark, setIsDark] = useState(() => document.documentElement.classList.contains("dark"));
     const [activeSection, setActiveSection] = useState("");
     const themeTransition = useRef(null);
+    const pendingSection = useRef(null);
+    const menuButton = useRef(null);
+    const reducedMotion = useReducedMotion();
 
     useEffect(() => {
-        const onScroll = () => setScrolled(window.scrollY > 40);
+        const onScroll = () => {
+            const pastHeroTop = window.scrollY > 40;
+            setScrolled(pastHeroTop);
+            if (!pastHeroTop && !pendingSection.current) setActiveSection("");
+        };
         window.addEventListener("scroll", onScroll, { passive: true });
+        const clearPending = () => { pendingSection.current = null; };
+        window.addEventListener("scrollend", clearPending);
 
         // IntersectionObserver for active section tracking
         const sectionIds = navLinks.map((l) => l.href.replace("#", ""));
@@ -30,7 +82,12 @@ export default function Navbar() {
             if (!el) return;
             const observer = new IntersectionObserver(
                 ([entry]) => {
-                    if (entry.isIntersecting) setActiveSection(`#${id}`);
+                    if (!entry.isIntersecting) return;
+                    const section = `#${id}`;
+                    const pending = pendingSection.current;
+                    if (pending && pending.href !== section && performance.now() < pending.expires) return;
+                    pendingSection.current = null;
+                    setActiveSection(section);
                 },
                 { rootMargin: "-40% 0px -55% 0px" }
             );
@@ -40,9 +97,21 @@ export default function Navbar() {
 
         return () => {
             window.removeEventListener("scroll", onScroll);
+            window.removeEventListener("scrollend", clearPending);
             observers.forEach((o) => o.disconnect());
         };
     }, []);
+
+    function navigateTo(event, href, mobile) {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+        pendingSection.current = reducedMotion ? null : { href, expires: performance.now() + 1200 };
+        setActiveSection(href);
+        if (mobile) {
+            setMobileOpen(false);
+            menuButton.current?.focus({ preventScroll: true });
+        }
+    }
 
     const toggleTheme = (event) => {
         if (themeTransition.current) return;
@@ -88,7 +157,11 @@ export default function Navbar() {
                     <div className={`flex items-center rounded-full transition-all duration-500 p-2 px-4 ${scrolled ? "bg-surface/90 backdrop-blur-xl border border-border shadow-sm" : "border border-transparent"}`}>
                         <a
                             href="#"
-                            onClick={() => setActiveSection("")}
+                            onClick={() => {
+                                pendingSection.current = null;
+                                setActiveSection("");
+                                setMobileOpen(false);
+                            }}
                             className="font-sans font-bold text-2xl tracking-tighter text-text-primary hover:text-accent transition-colors duration-300 lowercase"
                         >
                             prajith
@@ -97,15 +170,7 @@ export default function Navbar() {
 
                     {/* Desktop nav capsule */}
                     <div className={`hidden md:flex items-center gap-1 p-1.5 rounded-full border transition-all duration-500 ${scrolled ? "bg-surface/90 backdrop-blur-xl border-border shadow-sm" : "bg-surface-elevated/50 backdrop-blur-md border-border-subtle"}`}>
-                        {navLinks.map((link) => (
-                            <a
-                                key={link.href}
-                                href={link.href}
-                                className={`px-5 py-2 text-[12px] font-semibold tracking-widest uppercase rounded-full transition-all duration-300 ${activeSection === link.href ? "text-text-primary bg-surface-muted" : "text-text-secondary hover:text-text-primary hover:bg-surface"}`}
-                            >
-                                {link.label}
-                            </a>
-                        ))}
+                        <NavPills activeSection={activeSection} onNavigate={navigateTo} />
                     </div>
 
                     {/* Desktop Right Controls Capsule */}
@@ -136,11 +201,13 @@ export default function Navbar() {
 
                         {/* Menu Toggle - Editorial Pill */}
                         <button
+                            type="button"
+                            ref={menuButton}
                             onClick={() => setMobileOpen(!mobileOpen)}
                             className={`flex items-center gap-2.5 px-5 py-2.5 rounded-full transition-all duration-300 active:scale-95 ${scrolled || mobileOpen ? "bg-surface/95 backdrop-blur-xl shadow-sm border border-border" : "bg-transparent border border-transparent"}`}
                             aria-label="Toggle menu"
                             aria-expanded={mobileOpen}
-                            aria-controls={mobileOpen ? "mobile-navigation" : undefined}
+                            aria-controls="mobile-navigation"
                         >
                             <span className="text-[11px] font-bold tracking-widest uppercase text-text-primary">
                                 {mobileOpen ? "Close" : "Menu"}
@@ -154,34 +221,23 @@ export default function Navbar() {
                 </div>
 
                 {/* Mobile Menu Dropdown Panel */}
-                <AnimatePresence>
-                    {mobileOpen && (
-                        <motion.div
-                            id="mobile-navigation"
-                            initial={{ opacity: 0, y: -20, scale: 0.95 }}
-                            animate={{ opacity: 1, y: 0, scale: 1 }}
-                            exit={{ opacity: 0, y: -12, scale: 0.97 }}
-                            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                            className="md:hidden mt-3 absolute left-0 right-0 px-4 z-40"
-                        >
-                            <div className="flex flex-col px-2 py-4 bg-surface/95 backdrop-blur-2xl border border-border rounded-3xl shadow-2xl">
-                                {navLinks.map((link, i) => (
-                                    <motion.a
-                                        initial={{ opacity: 0, x: -10 }}
-                                        animate={{ opacity: 1, x: 0 }}
-                                        transition={{ delay: i * 0.08, duration: 0.35 }}
-                                        key={link.href}
-                                        href={link.href}
-                                        onClick={() => setMobileOpen(false)}
-                                        className={`text-[1.5rem] font-bold tracking-tighter py-4 px-6 active:bg-surface-elevated rounded-2xl transition-colors border-b border-border/40 last:border-0 ${activeSection === link.href ? "text-accent" : "text-text-primary"}`}
-                                    >
-                                        {link.label}
-                                    </motion.a>
-                                ))}
-                            </div>
-                        </motion.div>
-                    )}
-                </AnimatePresence>
+                <motion.div
+                    id="mobile-navigation"
+                    inert={!mobileOpen}
+                    initial={false}
+                    animate={{ opacity: mobileOpen ? 1 : 0, y: mobileOpen || reducedMotion ? 0 : -8 }}
+                    transition={{ duration: reducedMotion ? 0 : mobileOpen ? 0.22 : 0.16 }}
+                    onKeyDown={(event) => {
+                        if (event.key !== "Escape") return;
+                        setMobileOpen(false);
+                        menuButton.current?.focus();
+                    }}
+                    className={`md:hidden mt-3 absolute left-0 right-0 px-4 z-40 ${mobileOpen ? "" : "pointer-events-none"}`}
+                >
+                    <div className="flex flex-col gap-1 p-3 bg-surface/95 backdrop-blur-2xl border border-border rounded-3xl shadow-2xl">
+                        <NavPills mobile activeSection={activeSection} onNavigate={navigateTo} />
+                    </div>
+                </motion.div>
             </Container>
         </nav>
     );

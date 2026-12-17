@@ -1,12 +1,13 @@
-import { useEffect, useState } from "react";
-import { FadeIn } from "./animations";
+import { useEffect, useRef, useState } from "react";
 import { Container, SectionLabel, SectionHeading, SpotlightCard } from "./ui";
 import EVMarketScreen from "./EVMarketScreen";
-import { ChevronDown, ExternalLink } from "lucide-react";
+import { ChevronDown, ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 
 const evProjectId = "ev-market-screening";
 const evPanelId = "ev-market-screening-demo";
 const linksToCaseStudy = () => window.location.hash === `#${evProjectId}`;
+const slidePositions = ["active", "right", "far-right", "far-left", "left"];
+const browseButton = "grid size-11 place-items-center rounded-full border border-border bg-surface-elevated text-text-primary hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 
 const projects = [
     {
@@ -15,7 +16,7 @@ const projects = [
         title: "Electric Two-Wheeler Market Screening",
         category: "Business Analytics — Market Entry",
         description:
-            "A market-screening case study using 2023–2025 VAHAN registrations. Compare how electric two-wheeler volume, adoption share, and growth shape the shortlist across four Indian states.",
+            "A VAHAN case study comparing electric two-wheeler registrations, adoption, and growth across four Indian states from 2023 to 2025.",
         technologies: ["Python", "Power BI", "VAHAN"],
     },
     {
@@ -66,41 +67,108 @@ const projects = [
 
 export default function Projects() {
     const [caseStudyOpen, setCaseStudyOpen] = useState(linksToCaseStudy);
+    const [activeProject, setActiveProject] = useState(0);
+    const [showAll, setShowAll] = useState(false);
+    const swipeStart = useRef(null);
+    const caseStudyExpanded = caseStudyOpen && activeProject === 0;
 
     useEffect(() => {
         const openLinkedCaseStudy = () => {
-            if (linksToCaseStudy()) setCaseStudyOpen(true);
+            if (linksToCaseStudy()) {
+                setActiveProject(0);
+                setCaseStudyOpen(true);
+            }
         };
         window.addEventListener("hashchange", openLinkedCaseStudy);
         return () => window.removeEventListener("hashchange", openLinkedCaseStudy);
     }, []);
 
+    function moveSlide(delta) {
+        setActiveProject((index) => (index + delta + projects.length) % projects.length);
+    }
+
+    function onCarouselKeyDown(event) {
+        if (showAll || !event.target.closest("[data-project-controls]")) return;
+        if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+        event.preventDefault();
+        moveSlide(event.key === "ArrowRight" ? 1 : -1);
+    }
+
+    function beginSwipe(event) {
+        if (showAll || caseStudyExpanded || event.pointerType !== "touch" ||
+            event.target.closest("a, button, input, select")) return;
+        swipeStart.current = { x: event.clientX, y: event.clientY };
+    }
+
+    function endSwipe(event) {
+        const start = swipeStart.current;
+        swipeStart.current = null;
+        if (!start) return;
+
+        const x = event.clientX - start.x;
+        const y = event.clientY - start.y;
+        if (Math.abs(x) >= 40 && Math.abs(x) > Math.abs(y)) moveSlide(x < 0 ? 1 : -1);
+    }
+
     return (
-        <section id="projects" className="py-24 md:py-40">
+        <section id="projects" className="pb-24 pt-12 md:pb-40 md:pt-20">
             <Container>
-                <FadeIn>
-                    <SectionLabel>Featured Projects</SectionLabel>
-                </FadeIn>
-                <FadeIn delay={0.1}>
-                    <SectionHeading className="mb-4">
-                        Selected work.
-                    </SectionHeading>
-                </FadeIn>
-                <FadeIn delay={0.15}>
-                    <p className="text-text-secondary text-[16px] md:text-[18px] max-w-xl mb-16 leading-[1.85] font-medium">
-                        Projects across business analytics, web development, and applied AI.
-                    </p>
-                </FadeIn>
+                <SectionLabel>Featured Projects</SectionLabel>
+                <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
+                    <SectionHeading>Selected work.</SectionHeading>
+                    <button
+                        type="button"
+                        aria-controls="featured-projects"
+                        onClick={() => setShowAll((current) => !current)}
+                        className="rounded-full border border-border px-4 py-2 text-sm font-semibold text-text-primary hover:border-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                    >
+                        {showAll ? "Back to carousel" : "View all projects"}
+                    </button>
+                </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {projects.map((project, i) => {
-                        const hasCaseStudy = project.id === evProjectId;
-                        const expanded = hasCaseStudy && caseStudyOpen;
+                <div
+                    role={showAll ? undefined : "region"}
+                    aria-roledescription={showAll ? undefined : "carousel"}
+                    aria-label={showAll ? undefined : "Featured projects"}
+                    onKeyDown={onCarouselKeyDown}
+                >
+                    {!showAll && (
+                        <div data-project-controls className="mb-3 flex items-center justify-between gap-4">
+                            <p className="text-sm font-medium text-text-secondary" aria-live="polite">
+                                <span className="sr-only">{projects[activeProject].title}, project </span>
+                                {activeProject + 1} of {projects.length}
+                            </p>
+                            <div className="flex gap-2">
+                                <button type="button" className={browseButton} aria-label="Previous project" onClick={() => moveSlide(-1)}>
+                                    <ChevronLeft aria-hidden="true" size={20} />
+                                </button>
+                                <button type="button" className={browseButton} aria-label="Next project" onClick={() => moveSlide(1)}>
+                                    <ChevronRight aria-hidden="true" size={20} />
+                                </button>
+                            </div>
+                        </div>
+                    )}
+                    <div
+                        id="featured-projects"
+                        className={showAll ? "grid grid-cols-1 gap-6 md:grid-cols-2" : "featured-carousel"}
+                        data-expanded={!showAll && caseStudyExpanded}
+                        onPointerDown={beginSwipe}
+                        onPointerUp={endSwipe}
+                        onPointerCancel={() => { swipeStart.current = null; }}
+                    >
+                        {projects.map((project, i) => {
+                            const hasCaseStudy = project.id === evProjectId;
+                            const active = i === activeProject;
+                            const expanded = hasCaseStudy && caseStudyOpen && (showAll || active);
+                            const position = slidePositions[(i - activeProject + projects.length) % projects.length];
 
-                        return (
-                            <FadeIn key={project.title} delay={i * 0.05} blur className={expanded ? "md:col-span-2" : ""}>
-                                <article id={project.id} className="h-full">
-                                    <SpotlightCard className="h-full flex flex-col p-8 md:p-12 min-h-[460px] justify-between">
+                            return (
+                                <article key={project.title} id={project.id}
+                                    className={`featured-slide w-full ${showAll && expanded ? "md:col-span-2" : ""}`}
+                                    data-position={showAll ? undefined : position}
+                                    inert={!showAll && !active}
+                                >
+                                    <SpotlightCard className="featured-card h-full p-5 sm:p-8 md:p-10">
                                         {/* Header row */}
                                         <div className="flex items-start justify-between gap-3">
                                             <div className="flex items-center gap-3 flex-wrap">
@@ -114,21 +182,23 @@ export default function Projects() {
                                                     </span>
                                                 )}
                                             </div>
-                                            <span className="text-[14px] font-mono text-text-tertiary opacity-40 shrink-0">
-                                                {project.number}
-                                            </span>
+                                                {showAll && (
+                                                    <span className="text-[14px] font-mono text-text-tertiary opacity-40 shrink-0">
+                                                        {project.number}
+                                                    </span>
+                                                )}
                                         </div>
 
-                                        <div className="mt-auto flex flex-col pt-12">
-                                            <h3 className="text-[2.5rem] md:text-[3.25rem] leading-[1] font-bold tracking-tight text-text-primary mb-6 group-hover:text-accent transition-colors duration-500">
+                                        <div className="mt-auto flex flex-col pt-5 sm:pt-8">
+                                            <h3 className="text-[clamp(1.5rem,4.2vw,3.25rem)] leading-[1.03] font-bold tracking-tight text-text-primary mb-4 group-hover:text-accent transition-colors duration-500">
                                                 {project.title}
                                             </h3>
 
-                                            <p className="text-text-secondary text-[15px] leading-[1.75] mb-8 max-w-md">
+                                            <p className="mb-5 max-w-md text-sm leading-relaxed text-text-secondary sm:mb-8 sm:text-[15px]">
                                                 {project.description}
                                             </p>
 
-                                            <div className="flex flex-wrap gap-2 mb-8">
+                                            <div className="mb-5 flex flex-wrap gap-2 sm:mb-8">
                                                 {project.technologies.map((tech) => (
                                                     <span
                                                         key={tech}
@@ -145,7 +215,10 @@ export default function Projects() {
                                                         type="button"
                                                         aria-expanded={expanded}
                                                         aria-controls={evPanelId}
-                                                        onClick={() => setCaseStudyOpen(!expanded)}
+                                                        onClick={() => {
+                                                            setActiveProject(i);
+                                                            setCaseStudyOpen(!expanded);
+                                                        }}
                                                         className="inline-flex items-center justify-center gap-2 rounded-full bg-text-primary px-6 py-3 text-[13px] font-semibold text-surface transition-transform hover:scale-105 active:scale-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent"
                                                     >
                                                         {expanded ? "Hide Case Study" : "Explore Case Study"}
@@ -168,9 +241,23 @@ export default function Projects() {
                                         {hasCaseStudy && <EVMarketScreen id={evPanelId} open={expanded} />}
                                     </SpotlightCard>
                                 </article>
-                            </FadeIn>
-                        );
-                    })}
+                            );
+                        })}
+                    </div>
+                    {!showAll && (
+                        <div data-project-controls role="group" aria-label="Select a featured project" className="mt-3 flex justify-center">
+                            {projects.map((project, index) => (
+                                <button type="button" key={project.title} aria-label={`Show ${project.title}`}
+                                    aria-current={index === activeProject ? "true" : undefined}
+                                    title={project.title}
+                                    onClick={() => setActiveProject(index)}
+                                    className="group/dot grid size-9 place-items-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+                                >
+                                    <span aria-hidden="true" className="h-2 w-2 rounded-full bg-text-tertiary transition-all group-aria-[current=true]/dot:w-5 group-aria-[current=true]/dot:bg-accent motion-reduce:transition-none" />
+                                </button>
+                            ))}
+                        </div>
+                    )}
                 </div>
             </Container>
         </section>
