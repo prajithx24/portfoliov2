@@ -16,15 +16,15 @@ const projects = [
         title: "Electric Two-Wheeler Market Screening",
         category: "Business Analytics — Market Entry",
         description:
-            "A VAHAN case study comparing electric two-wheeler registrations, adoption, and growth across four Indian states from 2023 to 2025.",
+            "Market-entry screening using VAHAN data across four Indian states (2023–2025). Three weighted decision scenarios shortlist Karnataka and Maharashtra for further evaluation.",
         technologies: ["Python", "Power BI", "VAHAN"],
     },
     {
         number: "02",
         title: "Royal Taste Food Products",
-        category: "Client Project — Business Website",
+        category: "Client Project — Product & Delivery",
         description:
-            "A product showcase website developed for a Kerala-based food products company. Features responsive design, a curated product catalog, and a streamlined quote request workflow for B2B inquiries.",
+            "A responsive B2B catalogue and quote-request workflow for a Kerala food products company, designed around the wholesale buyer’s journey from browsing to inquiry.",
         scope: ["Product showcase & catalog", "Quote request workflow", "Responsive, modern UI"],
         technologies: ["React", "Tailwind CSS", "Vercel"],
         link: "https://royaltastefoodproducts.in",
@@ -35,7 +35,7 @@ const projects = [
         title: "AI-Powered ASL Translator",
         category: "Computer Vision — Accessibility",
         description:
-            "A real-time computer vision application that translates American Sign Language gestures into text. Uses hand landmark extraction for high-accuracy gesture recognition, built with accessibility as the primary goal.",
+            "An accessibility prototype that uses computer vision and hand landmarks to turn recognized American Sign Language gestures into text in real time.",
         scope: ["Real-time gesture recognition", "Hand landmark extraction", "Accessibility-first design"],
         technologies: ["Python", "OpenCV", "MediaPipe"],
     },
@@ -43,9 +43,9 @@ const projects = [
     {
         number: "04",
         title: "Plantex",
-        category: "AI / Machine Learning",
+        category: "Applied Research — Decision Support",
         description:
-            "An intelligent agriculture platform that combines machine learning-based crop recommendation with computer vision-powered plant disease detection. Users can input soil and environmental parameters to receive optimal crop suggestions and upload leaf images for disease diagnosis and treatment insights.",
+            "An agricultural decision-support app combining two workflows: soil and environmental inputs for crop recommendations, and leaf-image analysis for disease detection and treatment insights.",
         scope: ["ML-Based Prediction System", "Computer Vision Integration", "Full-Stack Web Application", "Production Deployment"],
         technologies: ["Python", "Flask", "Machine Learning", "TensorFlow", "OpenCV", "Scikit-Learn", "HTML", "CSS", "JavaScript", "Render"],
         link: "https://crop-recommendation-and-leaf-detection.onrender.com",
@@ -55,9 +55,9 @@ const projects = [
     {
         number: "05",
         title: "Airfare Intelligence Dashboard",
-        category: "Data Visualization — Open Data",
+        category: "Business Analytics — Open Data",
         description:
-            "An interactive analytics dashboard built on U.S. DOT open data, visualizing the top 1,000 city-pair airfare markets. Features KPI cards, a route map with curved arcs, fare distribution histograms, year-over-year trend lines, and a sortable paginated table with CSV export.",
+            "A dashboard using U.S. DOT data to compare 1,000 city-pair airfare markets. It combines KPIs, route maps, fare distributions and year-over-year trends with searchable records and CSV export.",
         scope: ["Interactive route map & arc visualization", "Year-over-year trend analysis", "Sortable, searchable data table with CSV export"],
         technologies: ["Node.js", "Express", "D3.js", "U.S. DOT Open Data", "Render"],
         link: "https://airfaredashboard.onrender.com/",
@@ -111,7 +111,7 @@ export default function Projects() {
     }
 
     return (
-        <section id="projects" className="pb-24 pt-12 md:pb-40 md:pt-20">
+        <section id="projects" className="pb-18 pt-14 md:pb-24 md:pt-18">
             <Container>
                 <SectionLabel>Featured Projects</SectionLabel>
                 <div className="mb-4 flex flex-wrap items-end justify-between gap-4">

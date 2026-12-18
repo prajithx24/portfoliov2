@@ -49,29 +49,30 @@ const links = [
 
 export default function Contact() {
     return (
-        <section id="contact" className="py-32 md:py-40 relative overflow-hidden">
+        <section id="contact" className="py-18 md:py-24 relative overflow-hidden">
             {/* Decorative ambient glow */}
             <div className="absolute top-1/2 -translate-y-1/2 right-0 w-[400px] h-[400px] rounded-full bg-accent/[0.04] blur-[120px] pointer-events-none hidden lg:block" />
 
             <Container>
-                <div className="max-w-xl relative z-10">
-                    <FadeIn>
-                        <SectionLabel>Contact</SectionLabel>
-                    </FadeIn>
-                    <FadeIn delay={0.1}>
-                        <SectionHeading className="mb-8">
-                            Let's connect.
-                        </SectionHeading>
-                    </FadeIn>
-                    <FadeIn delay={0.2}>
-                        <p className="text-text-secondary text-[16px] md:text-[17px] leading-[1.85] mb-16">
-                            I'm always open to conversations about technology, design, or
-                            interesting collaboration opportunities.
-                        </p>
-                    </FadeIn>
+                <div className="relative z-10 grid lg:grid-cols-[1fr_1.15fr] lg:gap-12 items-center">
+                    <div>
+                        <FadeIn>
+                            <SectionLabel>Contact</SectionLabel>
+                        </FadeIn>
+                        <FadeIn delay={0.1}>
+                            <SectionHeading className="mb-8">
+                                Let's connect.
+                            </SectionHeading>
+                        </FadeIn>
+                        <FadeIn delay={0.2}>
+                            <p className="text-text-secondary text-[16px] md:text-[17px] leading-[1.85] mb-8 lg:mb-0">
+                                I’m open to business analyst, product manager and project manager roles. Reach out about opportunities or connect with me on LinkedIn.
+                            </p>
+                        </FadeIn>
+                    </div>
                     <FadeIn delay={0.3}>
-                        <div className="space-y-2">
-                            {links.map((link) => {
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            {[links[2], links[1], links[0], links[3]].map((link) => {
                                 const Icon = link.icon;
                                 return (
                                     <a
@@ -79,7 +80,7 @@ export default function Contact() {
                                         href={link.href}
                                         target={link.label !== "Email" ? "_blank" : undefined}
                                         rel={link.label !== "Email" ? "noopener noreferrer" : undefined}
-                                        className="group flex items-center gap-5 py-4 px-5 -mx-5 rounded-xl hover:bg-surface-elevated transition-colors duration-300"
+                                        className="group flex items-center gap-3 py-4 px-4 rounded-2xl border border-border-subtle bg-surface-elevated hover:bg-surface-muted transition-colors duration-300"
                                     >
                                         <div className="w-9 h-9 rounded-lg bg-surface-muted border border-border-subtle flex items-center justify-center text-text-tertiary group-hover:bg-accent/10 group-hover:border-accent/20 group-hover:text-accent transition-all duration-300 shrink-0">
                                             <Icon />
@@ -88,7 +89,7 @@ export default function Contact() {
                                             <span className="text-[13.5px] font-medium text-text-primary block">
                                                 {link.label}
                                             </span>
-                                            <span className="text-[11px] text-text-tertiary truncate block">
+                                            <span className="text-[11px] text-text-secondary [overflow-wrap:anywhere] block">
                                                 {link.handle}
                                             </span>
                                         </div>

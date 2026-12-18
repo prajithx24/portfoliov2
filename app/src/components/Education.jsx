@@ -4,22 +4,22 @@ import { GraduationCap, BookOpen } from "lucide-react";
 
 export default function Education() {
     return (
-        <section className="py-32 md:py-40">
+        <section className="py-18 md:py-24">
             <Container>
                 <FadeIn>
                     <SectionLabel>Education</SectionLabel>
                 </FadeIn>
                 <FadeIn delay={0.1}>
-                    <SectionHeading className="mb-20 md:mb-24">
+                    <SectionHeading className="mb-9 md:mb-14">
                         Academic foundation.
                     </SectionHeading>
                 </FadeIn>
 
                 <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-6" staggerDelay={0.15}>
                     <StaggerItem>
-                        <SpotlightCard className="p-9 md:p-12 h-full flex flex-col justify-between">
+                        <SpotlightCard className="p-6 md:p-9 h-full flex flex-col justify-between">
                             <div>
-                                <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-9 group-hover:bg-accent group-hover:scale-110 transition-all duration-500">
+                                <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-6 group-hover:bg-accent group-hover:scale-110 transition-all duration-500">
                                     <GraduationCap
                                         size={20}
                                         strokeWidth={1.5}
@@ -37,7 +37,7 @@ export default function Education() {
                                 </p>
                             </div>
                             <div className="flex flex-wrap gap-2">
-                                {["Business Strategy", "Marketing", "Management", "Product Thinking"].map(
+                                {["Business Analytics", "Business Strategy", "Marketing", "Management", "Product Thinking"].map(
                                     (area) => (
                                         <span
                                             key={area}
@@ -52,9 +52,9 @@ export default function Education() {
                     </StaggerItem>
 
                     <StaggerItem>
-                        <SpotlightCard className="p-9 md:p-12 h-full flex flex-col justify-between">
+                        <SpotlightCard className="p-6 md:p-9 h-full flex flex-col justify-between">
                             <div>
-                                <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-9 group-hover:bg-accent group-hover:scale-110 transition-all duration-500">
+                                <div className="w-12 h-12 rounded-xl bg-accent/10 flex items-center justify-center mb-6 group-hover:bg-accent group-hover:scale-110 transition-all duration-500">
                                     <BookOpen
                                         size={20}
                                         strokeWidth={1.5}

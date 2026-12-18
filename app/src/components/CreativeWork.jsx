@@ -12,7 +12,7 @@ const creativeItems = [
 
 export default function CreativeWork() {
     return (
-        <section className="py-32 md:py-40">
+        <section className="py-18 md:py-24">
             <Container>
                 <FadeIn>
                     <SectionLabel>Creative Work</SectionLabel>
@@ -23,7 +23,7 @@ export default function CreativeWork() {
                     </SectionHeading>
                 </FadeIn>
                 <FadeIn delay={0.2}>
-                    <p className="text-text-secondary text-[16px] md:text-[17px] max-w-lg mb-20 leading-[1.85]">
+                    <p className="text-text-secondary text-[16px] md:text-[17px] max-w-lg mb-9 leading-[1.85]">
                         I explore design and visual storytelling through branding projects,
                         poster design, and photography.
                     </p>
@@ -34,8 +34,8 @@ export default function CreativeWork() {
                         const Icon = item.icon;
                         return (
                             <StaggerItem key={item.label}>
-                                <SpotlightCard className="p-8 text-center flex flex-col items-center justify-center h-full aspect-square sm:aspect-auto sm:h-48 group cursor-default">
-                                    <div className="w-14 h-14 rounded-full bg-surface border border-border-subtle flex items-center justify-center mb-6 group-hover:bg-accent group-hover:border-accent group-hover:scale-110 transition-all duration-500 ease-out will-change-transform">
+                                <SpotlightCard className="p-4 sm:p-6 text-center flex flex-col items-center justify-center h-full min-h-28 sm:min-h-36 group cursor-default">
+                                    <div className="w-14 h-14 rounded-full bg-surface border border-border-subtle flex items-center justify-center mb-4 group-hover:bg-accent group-hover:border-accent group-hover:scale-110 transition-all duration-500 ease-out will-change-transform">
                                         <Icon
                                             size={20}
                                             strokeWidth={1.5}

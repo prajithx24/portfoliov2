@@ -4,7 +4,7 @@ import { FileText, ExternalLink } from "lucide-react";
 
 export default function Publications() {
     return (
-        <section className="py-32 md:py-40">
+        <section className="py-18 md:py-24">
             <Container>
                 <FadeIn>
                     <SectionLabel>Publications</SectionLabel>
@@ -15,14 +15,14 @@ export default function Publications() {
                     </SectionHeading>
                 </FadeIn>
                 <FadeIn delay={0.2}>
-                    <p className="text-text-secondary text-[16px] md:text-[17px] max-w-lg mb-16 leading-[1.85]">
+                    <p className="text-text-secondary text-[16px] md:text-[17px] max-w-lg mb-8 leading-[1.85]">
                         Academic work at the intersection of agriculture, IoT, and
                         machine learning.
                     </p>
                 </FadeIn>
 
                 <FadeIn delay={0.3} blur>
-                    <SpotlightCard className="p-8 md:p-12">
+                    <SpotlightCard className="p-6 md:p-9">
                         <div className="flex flex-col md:flex-row md:items-start gap-8">
                             {/* Icon */}
                             <div className="w-14 h-14 rounded-2xl bg-accent/10 flex items-center justify-center shrink-0 group-hover:bg-accent group-hover:scale-110 transition-all duration-500">

@@ -10,13 +10,13 @@ const skillCategories = [
     },
     {
         icon: Server,
-        title: "Backend",
-        skills: ["Python", "FastAPI", "Node.js"],
+        title: "Backend & AI",
+        skills: ["Python", "FastAPI", "Node.js", "OpenCV", "MediaPipe", "TensorFlow", "PyTorch"],
     },
     {
         icon: Database,
         title: "Databases",
-        skills: ["MySQL", "PostgreSQL", "MongoDB"],
+        skills: ["SQL", "MySQL", "PostgreSQL", "MongoDB"],
     },
     {
         icon: Wrench,
@@ -26,20 +26,20 @@ const skillCategories = [
     {
         icon: Palette,
         title: "Design",
-        skills: ["Photoshop", "Illustrator", "Figma", "Photography"],
+        skills: ["Photoshop", "Illustrator", "Lightroom", "Figma", "Photography"],
     },
 ];
 
 export default function Skills() {
     return (
-        <section id="skills" className="py-32 md:py-40">
+        <section id="skills" className="py-18 md:py-24">
             <Container>
                 <FadeIn>
                     <SectionLabel>Skills & Technologies</SectionLabel>
                 </FadeIn>
                 <FadeIn delay={0.1}>
-                    <SectionHeading className="mb-20 md:mb-24">
-                        Tools of the trade.
+                    <SectionHeading className="mb-9 md:mb-14">
+                        Tools I build with.
                     </SectionHeading>
                 </FadeIn>
 
@@ -48,7 +48,7 @@ export default function Skills() {
                         const Icon = cat.icon;
                         return (
                             <StaggerItem key={cat.title}>
-                                <SpotlightCard className="p-8 h-full">
+                                <SpotlightCard className="p-4 lg:p-6 h-full">
                                     <div className="w-10 h-10 rounded-lg bg-accent/10 flex items-center justify-center mb-6 group-hover:bg-accent group-hover:scale-110 transition-all duration-500">
                                         <Icon
                                             size={18}
@@ -59,7 +59,7 @@ export default function Skills() {
                                     <h3 className="text-[11px] font-semibold uppercase tracking-[0.18em] text-accent mb-6">
                                         {cat.title}
                                     </h3>
-                                    <ul className="space-y-3.5">
+                                    <ul className="space-y-2.5">
                                         {cat.skills.map((skill) => (
                                             <li
                                                 key={skill}
