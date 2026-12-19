@@ -27,6 +27,7 @@ const focus = "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visi
 export default function EVMarketScreen({ id, open }) {
     const [scenario, setScenario] = useState("balanced");
     const [state, setState] = useState("Karnataka");
+    if (!open) return <section id={id} hidden />;
     const selected = markets.find((market) => market.name === state);
     const ranking = [...markets].sort((a, b) => b.scores[scenario] - a.scores[scenario]);
     const [volumeWeight, shareWeight, growthWeight] = scenarios[scenario].weights;
