@@ -32,14 +32,14 @@ const projects = [
     },
     {
         number: "03",
-        title: "AI-Powered ASL Translator",
+        title: "Samvadini — ASL Communication Prototype",
         category: "Computer Vision — Accessibility",
         description:
-            "An accessibility-focused prototype exploring how hand-landmark recognition can translate American Sign Language gestures into text in real time to support communication.",
-        scope: ["Real-time gesture recognition", "Hand landmark extraction", "Accessibility-first design"],
-        technologies: ["Python", "OpenCV", "MediaPipe"],
-        link: "https://github.com/prajithx24/ASL_Project",
-        linkLabel: "View Project",
+            "An on-device fingerspelling prototype that turns recognized handshapes into editable text and speech. It includes personal letter calibration, quick phrases, and a guided experimental J/Z motion check.",
+        scope: ["Static letter recognition", "Personal calibration", "Text and speech communication"],
+        technologies: ["MediaPipe", "JavaScript", "Python", "scikit-learn"],
+        link: "https://samvadini.vercel.app",
+        linkLabel: "Try Samvadini",
     },
 
     {
