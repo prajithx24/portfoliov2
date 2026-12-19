@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@source not "../public/demos";
 
 @font-face {
   font-family: "Inter";

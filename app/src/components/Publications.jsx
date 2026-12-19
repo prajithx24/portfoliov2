@@ -52,7 +52,7 @@ export default function Publications() {
                                 </h3>
 
                                 <p className="text-text-secondary text-[14px] md:text-[15px] leading-[1.8] mb-6 max-w-2xl">
-                                    Published in the International Journal of Scientific Research in Engineering and Management (IJSREM). This paper presents an integrated system combining IoT sensor data with machine learning models for intelligent crop recommendation and computer vision-based plant disease detection.
+                                    Co-authored group research published in the International Journal of Scientific Research in Engineering and Management (IJSREM). The study presents an integrated system combining IoT sensor data and machine learning for crop recommendation and computer vision-based leaf disease detection.
                                 </p>
 
                                 <div className="flex flex-wrap items-center gap-3">

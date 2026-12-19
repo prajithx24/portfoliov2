@@ -16,7 +16,7 @@ const projects = [
         title: "Electric Two-Wheeler Market Screening",
         category: "Business Analytics — Market Entry",
         description:
-            "Market-entry screening using VAHAN data across four Indian states (2023–2025). Three weighted decision scenarios shortlist Karnataka and Maharashtra for further evaluation.",
+            "Market-entry analysis of 582,387 electric two-wheeler registrations in 2025 across four Indian states. Three scoring scenarios identify Karnataka and Maharashtra for pilot diligence.",
         technologies: ["Python", "Power BI", "VAHAN"],
     },
     {
@@ -24,8 +24,8 @@ const projects = [
         title: "Royal Taste Food Products",
         category: "Client Project — Product & Delivery",
         description:
-            "A responsive B2B catalogue and quote-request workflow for a Kerala food products company, designed around the wholesale buyer’s journey from browsing to inquiry.",
-        scope: ["Product showcase & catalog", "Quote request workflow", "Responsive, modern UI"],
+            "A client website for a Kerala food business, connecting catalogue discovery, product filtering, cart selection and WhatsApp ordering in a responsive buyer journey.",
+        scope: ["Product showcase & catalog", "Ordering workflow", "Responsive, modern UI"],
         technologies: ["React", "Tailwind CSS", "Vercel"],
         link: "https://royaltastefoodproducts.in",
         linkLabel: "Visit Website",
@@ -35,33 +35,35 @@ const projects = [
         title: "AI-Powered ASL Translator",
         category: "Computer Vision — Accessibility",
         description:
-            "An accessibility prototype that uses computer vision and hand landmarks to turn recognized American Sign Language gestures into text in real time.",
+            "An accessibility-focused prototype exploring how hand-landmark recognition can translate American Sign Language gestures into text in real time to support communication.",
         scope: ["Real-time gesture recognition", "Hand landmark extraction", "Accessibility-first design"],
         technologies: ["Python", "OpenCV", "MediaPipe"],
+        link: "https://github.com/prajithx24/ASL_Project",
+        linkLabel: "View Project",
     },
 
     {
         number: "04",
         title: "Plantex",
-        category: "Applied Research — Decision Support",
+        category: "Group Research — Decision Support",
         description:
-            "An agricultural decision-support app combining two workflows: soil and environmental inputs for crop recommendations, and leaf-image analysis for disease detection and treatment insights.",
+            "Co-authored group research on agricultural decision support, combining soil and environmental inputs for crop recommendations with leaf-image analysis for disease detection.",
         scope: ["ML-Based Prediction System", "Computer Vision Integration", "Full-Stack Web Application", "Production Deployment"],
         technologies: ["Python", "Flask", "Machine Learning", "TensorFlow", "OpenCV", "Scikit-Learn", "HTML", "CSS", "JavaScript", "Render"],
-        link: "https://crop-recommendation-and-leaf-detection.onrender.com",
-        linkLabel: "Live Demo",
+        link: "https://ijsrem.com/uploads/production/PLANTEX-PLANT-RECOMMENDATIONS-AND-LEAF-DISEASE-DETECTION-USING-IOT-AND-MACHINE-LEARNING.pdf",
+        linkLabel: "Read Research Paper",
         badge: "Published Research",
     },
     {
         number: "05",
         title: "Airfare Intelligence Dashboard",
-        category: "Business Analytics — Open Data",
+        category: "Business Analytics — Dashboard Prototype",
         description:
-            "A dashboard using U.S. DOT data to compare 1,000 city-pair airfare markets. It combines KPIs, route maps, fare distributions and year-over-year trends with searchable records and CSV export.",
+            "An airfare-analysis dashboard prototype for comparing price and route patterns using illustrative U.S. city-pair data. Interactive KPIs, filters, charts and CSV export support exploratory analysis.",
         scope: ["Interactive route map & arc visualization", "Year-over-year trend analysis", "Sortable, searchable data table with CSV export"],
-        technologies: ["Node.js", "Express", "D3.js", "U.S. DOT Open Data", "Render"],
-        link: "https://airfaredashboard.onrender.com/",
-        linkLabel: "Live Demo",
+        technologies: ["JavaScript", "Chart.js", "Data Visualization", "CSV Export"],
+        link: "/demos/airfare/index.html",
+        linkLabel: "Explore Dashboard",
     },
 ];
 

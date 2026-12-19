@@ -41,8 +41,8 @@ export default function EVMarketScreen({ id, open }) {
                 Where should an EV retailer pilot next?
             </h4>
             <p className="max-w-2xl text-base leading-relaxed text-text-secondary md:text-lg">
-                Compare electric two-wheeler registrations across four Indian states from 2023 to 2025.
-                Karnataka led on electric share and Maharashtra led on volume. Both made the shortlist in the three scoring scenarios below.
+                I used Python and Power BI to compare 2023–2025 VAHAN registrations across four states and support an EV retailer's pilot-market shortlist.
+                Karnataka led on adoption share (12.67%), while Maharashtra led on volume (216,176 registrations). Both rank in the top two across all three decision scenarios.
             </p>
 
             <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm">
@@ -136,8 +136,8 @@ export default function EVMarketScreen({ id, open }) {
             </div>
 
             <p className="mt-5 max-w-3xl text-sm leading-relaxed text-text-secondary">
-                The score compares the four selected states on a 0–100 scale. It prioritizes markets for a closer look at
-                dealers, competition, and pilot costs. Registration data were captured from the Ministry of Road Transport
+                The 0–100 score compares electric volume, adoption share and growth across the selected states, so stakeholders can test alternative priorities. The recommendation is to advance Karnataka and Maharashtra to city-level diligence on
+                dealer coverage, competition, service capacity and unit economics. Registration data were captured from the Ministry of Road Transport
                 &amp; Highways dashboard on 16 December 2026.{" "}
                 <a href={vahan} target="_blank" rel="noopener noreferrer" className={`rounded underline underline-offset-4 ${focus}`}>
                     VAHAN dashboard

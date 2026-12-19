@@ -14,7 +14,7 @@ const services = [
         icon: Eye,
         title: "Product Thinking",
         description:
-            "I translate user needs into practical workflows and prototypes, including the Royal Taste catalogue and quote-request experience.",
+            "I translate user needs into practical workflows and prototypes, including the Royal Taste catalogue and ordering experience.",
         technologies: ["User workflows", "Prototyping", "Figma", "React"],
     },
     {
