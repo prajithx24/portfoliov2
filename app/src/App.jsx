@@ -1,5 +1,4 @@
 import { useEffect } from "react";
-import Lenis from "lenis";
 import "lenis/dist/lenis.css";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
@@ -16,19 +15,46 @@ import { Divider } from "./components/ui";
 
 export default function App() {
   useEffect(() => {
-    const lenis = new Lenis({
-      autoRaf: true,
-      lerp: 0.12,
-      smoothWheel: true,
-      syncTouch: false,
-      respectReducedMotion: true,
-      virtualScroll: ({ deltaX, deltaY, event }) =>
-        !event.shiftKey && Math.abs(deltaY) >= Math.abs(deltaX),
-    });
+    let lenis;
+    let loading = false;
+    let disposed = false;
+
+    const enableSmoothScroll = async () => {
+      if (loading || lenis || disposed) return;
+      loading = true;
+      try {
+        const { default: Lenis } = await import("lenis");
+        if (disposed) return;
+        lenis = new Lenis({
+          autoRaf: true,
+          lerp: 0.12,
+          smoothWheel: true,
+          syncTouch: false,
+          respectReducedMotion: true,
+          virtualScroll: ({ deltaX, deltaY, event }) =>
+            !event.shiftKey && Math.abs(deltaY) >= Math.abs(deltaX),
+        });
+        window.removeEventListener("wheel", onFirstWheel);
+      } catch {
+        // Native scroll remains available if the optional enhancement fails to load.
+      } finally {
+        loading = false;
+      }
+    };
+    const onFirstWheel = (event) => {
+      if (!event.ctrlKey && !event.shiftKey && Math.abs(event.deltaY) > Math.abs(event.deltaX)) {
+        void enableSmoothScroll();
+      }
+    };
+    window.addEventListener("wheel", onFirstWheel, { passive: true });
+    // Touch-only devices use native pan. Load Lenis when a wheel-capable input is present.
+    if (window.matchMedia("(any-pointer: fine) and (any-hover: hover)").matches) {
+      void enableSmoothScroll();
+    }
 
     // Let existing anchors keep their native history, alignment, and focus behavior.
     // Release wheel inertia before the browser performs its own smooth navigation.
-    const resetScroll = () => lenis.reset();
+    const resetScroll = () => lenis?.reset();
     const onAnchorClick = (event) => {
       if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
           event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -57,12 +83,14 @@ export default function App() {
       resetScroll();
     });
     return () => {
+      disposed = true;
       window.cancelAnimationFrame(frame);
+      window.removeEventListener("wheel", onFirstWheel);
       window.removeEventListener("click", onAnchorClick);
       window.removeEventListener("keydown", onKeyboardScroll);
       window.removeEventListener("popstate", resetScroll);
       window.removeEventListener("hashchange", resetScroll);
-      lenis.destroy();
+      lenis?.destroy();
     };
   }, []);
 
