@@ -1,4 +1,6 @@
 import { useEffect } from "react";
+import Lenis from "lenis";
+import "lenis/dist/lenis.css";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
 import About from "./components/About";
@@ -14,6 +16,36 @@ import { Divider } from "./components/ui";
 
 export default function App() {
   useEffect(() => {
+    const lenis = new Lenis({
+      autoRaf: true,
+      lerp: 0.12,
+      smoothWheel: true,
+      syncTouch: false,
+      respectReducedMotion: true,
+      virtualScroll: ({ deltaX, deltaY, event }) =>
+        !event.shiftKey && Math.abs(deltaY) >= Math.abs(deltaX),
+    });
+
+    // Let existing anchors keep their native history, alignment, and focus behavior.
+    // Release wheel inertia before the browser performs its own smooth navigation.
+    const resetScroll = () => lenis.reset();
+    const onAnchorClick = (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+          event.ctrlKey || event.shiftKey || event.altKey) return;
+      const anchor = event.target instanceof Element && event.target.closest('a[href^="#"]');
+      if (anchor && (!anchor.target || anchor.target === "_self") && !anchor.hasAttribute("download")) {
+        resetScroll();
+      }
+    };
+    const scrollKeys = new Set(["ArrowDown", "ArrowUp", "PageDown", "PageUp", "Home", "End", " ", "Tab"]);
+    const onKeyboardScroll = (event) => {
+      if (!event.defaultPrevented && scrollKeys.has(event.key)) resetScroll();
+    };
+    window.addEventListener("click", onAnchorClick);
+    window.addEventListener("keydown", onKeyboardScroll);
+    window.addEventListener("popstate", resetScroll);
+    window.addEventListener("hashchange", resetScroll);
+
     const target = document.getElementById(window.location.hash.slice(1));
 
     const frame = window.requestAnimationFrame(() => {
@@ -22,8 +54,16 @@ export default function App() {
       } else if (!window.location.hash) {
         window.scrollTo({ top: 0, behavior: "instant" });
       }
+      resetScroll();
     });
-    return () => window.cancelAnimationFrame(frame);
+    return () => {
+      window.cancelAnimationFrame(frame);
+      window.removeEventListener("click", onAnchorClick);
+      window.removeEventListener("keydown", onKeyboardScroll);
+      window.removeEventListener("popstate", resetScroll);
+      window.removeEventListener("hashchange", resetScroll);
+      lenis.destroy();
+    };
   }, []);
 
   return (
