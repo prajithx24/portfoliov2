@@ -57,13 +57,13 @@ const projects = [
     {
         number: "05",
         title: "Airfare Intelligence Dashboard",
-        category: "Business Analytics — Dashboard Prototype",
+        category: "Business Analytics — Market Intelligence",
         description:
-            "An airfare-analysis dashboard prototype for comparing price and route patterns using illustrative U.S. city-pair data. Interactive KPIs, filters, charts and CSV export support exploratory analysis.",
-        scope: ["Interactive route map & arc visualization", "Year-over-year trend analysis", "Sortable, searchable data table with CSV export"],
-        technologies: ["JavaScript", "Chart.js", "Data Visualization", "CSV Export"],
-        link: "/demos/airfare/index.html",
-        linkLabel: "Explore Dashboard",
+            "A U.S. DOT market-screening case study across 10,001 route-quarter records. Passenger-weighted fare benchmarking and carrier-share analysis identify 23 priority markets in 2026 Q2.",
+        scope: ["Decision screening and fare benchmarking", "Quarterly trends and interactive route map", "Sortable market evidence with CSV export"],
+        technologies: ["Python", "JavaScript", "Chart.js", "D3 Geo", "Express"],
+        link: "https://airfaredashboard.onrender.com/",
+        linkLabel: "Explore Case Study",
     },
 ];
 

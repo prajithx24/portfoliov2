@@ -1,5 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/demos/airfare/index.html",
+      "destination": "https://airfaredashboard.onrender.com/",
+      "permanent": false
+    }
+  ],
   "headers": [
     {
       "source": "/(.*)",

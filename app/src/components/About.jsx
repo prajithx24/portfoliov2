@@ -52,7 +52,7 @@ export default function About() {
                             </FadeIn>
                             <FadeIn delay={0.3}>
                                 <p className="text-text-secondary text-[16px] md:text-[17px] leading-[1.9]">
-                                    My projects connect these perspectives. I’ve compared EV retail markets, built an interactive airfare dashboard prototype, and designed a product catalogue and ordering workflow.
+                                    My projects connect these perspectives. I’ve analysed EV retail and airfare markets, built interactive decision dashboards, and designed a product catalogue and ordering workflow.
                                 </p>
                             </FadeIn>
                         </div>
